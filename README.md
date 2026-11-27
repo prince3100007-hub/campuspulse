@@ -83,6 +83,5 @@ CampusPulse – Making Campus Problem Reporting Smarter.
 The following screenshots demonstrate the working of campuspulse
 
 ### Student portal
-![CampusPulse student portal]
-(screenshots/Screenshot%202026-11-27%20204319.png)
+![CampusPulse Student Portal](screenshots/Screenshot%202026-11-27%20204319.png)
  
