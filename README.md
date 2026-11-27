@@ -79,9 +79,30 @@ An academic project for Introduction to Problem Solving.
 
 CampusPulse – Making Campus Problem Reporting Smarter.
 
-## Project screenshots
-The following screenshots demonstrate the working of campuspulse
 
-### Student portal
-![CampusPulse Student Portal](screenshots/Screenshot%202026-11-27%20204319.png)
- 
+
+## Project Screenshots
+
+### 1. Analytics Dashboard
+
+![Analytics Dashboard](screenshots/Screenshot%202026-11-27%20204319.png)
+
+### 2. Analytics Dashboard
+
+![Analytics Dashboard](screenshots/Screenshot%202026-11-27%20204442.png)
+
+### 3. Admin Dashboard
+
+![Admin Dashboard](screenshots/Screenshot%202026-11-27%20204502.png)
+
+### 4. Student Portal
+
+![Student Portal](screenshots/Screenshot%202026-11-27%20204526.png)
+
+### 5. Student Portal
+
+![Student Portal](screenshots/Screenshot%202026-11-27%20204553.png)
+
+### 6. Student Portal
+
+![Student Portal](screenshots/Screenshot%202026-11-27%20204609.png)
