@@ -84,5 +84,5 @@ The following screenshots demonstrate the working of campuspulse
 
 ### Student portal
 ![CampusPulse student portal]
-(screenshots/EXACT_FILENAME.png)
+(screenshots/Screenshot%202026-11-27%20204319.png)
  
