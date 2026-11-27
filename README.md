@@ -78,3 +78,11 @@ An academic project for Introduction to Problem Solving.
 ---
 
 CampusPulse – Making Campus Problem Reporting Smarter.
+
+## Project screenshots
+The following screenshots demonstrate the working of campuspulse
+
+### Student portal
+![CampusPulse student portal]
+(screenshots/EXACT_FILENAME.png)
+ 
