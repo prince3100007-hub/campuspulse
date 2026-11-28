@@ -51,7 +51,7 @@ CampusPulse/
 
 Installation and Setup
 
-1. Install Python 3 on your computer.
+1. Install Python 3.14 or a compatible newer version on your computer.
 2. Clone or download this repository.
 3. Open the project folder in VS Code or a terminal.
 4. Run the application:
