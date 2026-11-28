@@ -47,7 +47,9 @@ CampusPulse/
 ├── analytics.py
 ├── verify_db.py
 ├── uploads/
-└── README.md
+├── README.md
+└── requirements.txt
+
 
 Installation and Setup
 
