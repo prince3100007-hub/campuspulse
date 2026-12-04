@@ -1,3 +1,4 @@
+import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import urlparse, parse_qs
 from pathlib import Path
@@ -23,7 +24,7 @@ TEMPLATE_DIR = BASE_DIR / "templates"
 STATIC_DIR = BASE_DIR / "static"
 
 HOST = "0.0.0.0"
-PORT = 8000
+PORT = int(os.environ.get("PORT",8000))
 
 
 # ==========================================
@@ -820,14 +821,17 @@ footer {{
                     )
 
 
-                update_complaint_status(
+                updated = update_complaint_status(
                     complaint_id,
                     status
                 )
 
+                if not updated:
+                    raise ValueError(f"Complaint ID{complaint_id} not found.")
+
 
                 self.message_page(
-                    "Status Update Processed",
+                    "Status Updated Successfully!",
                     (
                         f"Complaint {complaint_id} status update "
                         f"requested to {status}. "
