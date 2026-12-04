@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusPulse | Admin Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #14213d;
+            --blue: #315efb;
+            --purple: #7654ed;
+            --background: #f4f6fc;
+            --muted: #718096;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: var(--background);
+            color: #1e293b;
+        }
+
+        a { text-decoration: none; }
+
+        /* NAVIGATION */
+
+        nav {
+            min-height: 76px;
+            padding: 15px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            background: #fff;
+            box-shadow: 0 5px 25px rgba(20, 33, 61, .07);
+        }
+
+        nav h2 {
+            font-size: 25px;
+            font-weight: 900;
+            color: var(--navy);
+        }
+
+        nav h2 span { color: var(--blue); }
+
+        nav div {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 26px;
+        }
+
+        nav a {
+            color: #64748b;
+            font-size: 12px;
+            font-weight: 700;
+            transition: .25s;
+        }
+
+        nav a:hover,
+        nav a.active { color: var(--blue); }
+
+        /* HERO */
+
+        .hero {
+            padding: 55px 7%;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+            overflow: hidden;
+            position: relative;
+            background:
+                radial-gradient(circle at 85% 20%, rgba(70, 184, 255, .35), transparent 28%),
+                radial-gradient(circle at 70% 100%, rgba(165, 105, 255, .35), transparent 35%),
+                linear-gradient(115deg, #14213d, #273f91 65%, #5141a6);
+        }
+
+        .hero-content { position: relative; z-index: 1; }
+
+        .hero-tag {
+            display: inline-block;
+            color: #dce7ff;
+            background: rgba(255,255,255,.12);
+            border: 1px solid rgba(255,255,255,.18);
+            border-radius: 30px;
+            padding: 9px 14px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 4vw, 43px);
+            font-weight: 900;
+            letter-spacing: -1.5px;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: #d9e4ff;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .hero-visual {
+            width: 150px;
+            height: 150px;
+            border-radius: 35px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+            background: rgba(255,255,255,.12);
+            border: 1px solid rgba(255,255,255,.2);
+            box-shadow: 0 15px 40px rgba(0,0,0,.12);
+            font-size: 70px;
+            transform: rotate(5deg);
+        }
+
+        /* MAIN CONTENT */
+
+        .container {
+            width: 88%;
+            max-width: 1350px;
+            margin: 38px auto;
+        }
+
+        .welcome-row {
+            margin-bottom: 25px;
+        }
+
+        .welcome-row h2 {
+            color: var(--navy);
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .welcome-row p {
+            color: var(--muted);
+            margin-top: 8px;
+            font-size: 12px;
+        }
+
+        /* SECTIONS */
+
+        .section {
+            background: white;
+            padding: 30px;
+            margin-bottom: 27px;
+            border-radius: 19px;
+            border: 1px solid #e8edf6;
+            box-shadow: 0 8px 30px rgba(20, 33, 61, .045);
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 23px;
+        }
+
+        .section h2 {
+            color: var(--navy);
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .section-subtitle {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 7px;
+        }
+
+        .section-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 13px;
+            background: #e9efff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+        }
+
+        /* COMPLAINT TABLE */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid #e8edf5;
+            border-radius: 12px;
+        }
+
+        table {
+            width: 100%;
+            min-width: 700px;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #eef2ff;
+            color: #344b83;
+            text-align: left;
+            padding: 16px 14px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+        }
+
+        td {
+            padding: 15px 14px;
+            border-bottom: 1px solid #edf0f6;
+            color: #475569;
+            font-size: 12px;
+        }
+
+        tbody tr:hover td {
+            background: #f7f9ff;
+        }
+
+        /* STATUS COLORS - apply when matching status text/classes exist */
+
+        .status,
+        .badge {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .pending {
+            background: #fff3d7;
+            color: #a66a00;
+        }
+
+        .in-progress {
+            background: #dceaff;
+            color: #2455bd;
+        }
+
+        .resolved {
+            background: #d9f8e9;
+            color: #12804b;
+        }
+
+        /* UPDATE FORM */
+
+        .form-box { max-width: 570px; }
+
+        label {
+            display: block;
+            margin: 19px 0 9px;
+            font-size: 12px;
+            font-weight: 800;
+            color: #334155;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #dce3ef;
+            border-radius: 10px;
+            background: #fbfcff;
+            color: #334155;
+            font-size: 13px;
+            outline: none;
+            transition: .25s;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--blue);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(49,94,251,.09);
+        }
+
+        button {
+            margin-top: 23px;
+            padding: 14px 24px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(110deg, #315efb, #7654ed);
+            color: white;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(49,94,251,.2);
+            transition: .25s;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(49,94,251,.3);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin: 5px 0 15px;
+            color: var(--blue);
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        footer {
+            margin-top: 55px;
+            padding: 30px 15px;
+            background: #14213d;
+            color: #cbd5e1;
+            text-align: center;
+            font-size: 11px;
+        }
+
+        footer strong {
+            display: block;
+            color: white;
+            font-size: 20px;
+            margin-bottom: 9px;
+        }
+
+        footer strong span { color: #66b7ff; }
+
+        @media(max-width: 700px) {
+            nav {
+                flex-direction: column;
+                padding: 20px 5%;
+            }
+
+            nav div {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            nav a { font-size: 10px; }
+
+            .hero {
+                padding: 40px 6%;
+            }
+
+            .hero-visual {
+                width: 85px;
+                height: 85px;
+                font-size: 40px;
+                border-radius: 22px;
+            }
+
+            .container { width: 93%; }
+
+            .section { padding: 20px; }
+
+            .section h2 { font-size: 17px; }
+
+            .welcome-row h2 { font-size: 20px; }
+        }
+
+        @media(max-width: 420px) {
+            .hero-visual { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav>
+        <h2>Campus<span>Pulse</span></h2>
+
+        <div>
+            <a href="/">Home</a>
+            <a href="/student">Student Portal</a>
+            <a href="/admin" class="active">Admin Portal</a>
+            <a href="/analytics">Analytics</a>
+        </div>
+    </nav>
+
+
+    <!-- DASHBOARD HERO -->
+
+    <div class="hero">
+
+        <div class="hero-content">
+            <div class="hero-tag">✦ ADMINISTRATION CONTROL CENTER</div>
+
+            <h1>Admin Dashboard</h1>
+
+            <p>
+                Manage student complaints, monitor campus issues
+                and coordinate better campus solutions.
+            </p>
+        </div>
+
+        <div class="hero-visual">🛡️</div>
+
+    </div>
+
+
+    <!-- MAIN DASHBOARD -->
+
+    <main class="container">
+
+        <div class="welcome-row">
+            <h2>Welcome, Administrator 👋</h2>
+            <p>Review complaints and manage campus operations from one place.</p>
+        </div>
+
+
+        <!-- COMPLAINTS TABLE -->
+
+        <section class="section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>All Student Complaints</h2>
+                    <p class="section-subtitle">
+                        Review submitted campus issues and their details.
+                    </p>
+                </div>
+
+                <div class="section-icon">📋</div>
+            </div>
+
+            <div class="table-wrapper">
+                <!-- COMPLAINTS -->
+            </div>
+
+        </section>
+
+
+        <!-- UPDATE STATUS -->
+
+        <section class="section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Update Complaint Status</h2>
+                    <p class="section-subtitle">
+                        Change the current status of a submitted complaint.
+                    </p>
+                </div>
+
+                <div class="section-icon">⚙️</div>
+            </div>
+
+            <div class="form-box">
+
+                <form action="/update" method="POST">
+
+                    <label for="complaint_id">Complaint ID</label>
+
+                    <input
+                        type="number"
+                        id="complaint_id"
+                        name="complaint_id"
+                        placeholder="Enter Complaint ID"
+                        required
+                    >
+
+                    <label for="status">New Status</label>
+
+                    <select id="status" name="status" required>
+                        <option value="Pending">Pending</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Resolved">Resolved</option>
+                    </select>
+
+                    <button type="submit">
+                        Update Complaint Status →
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        <a href="/" class="back-link">← Back to Home</a>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        <strong>Campus<span>Pulse</span></strong>
+        <p>Smart Campus. Better Solutions. Stronger Community.</p>
+        <p>© 2026 CampusPulse | Smart Campus Problem Reporting System</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusPulse | Smart Campus Platform</title>
+<meta name="description" content="CampusPulse - A smarter way to report, manage and analyze campus problems.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --navy:#14213d;
+    --blue:#315efb;
+    --purple:#7955e9;
+    --cyan:#24b9df;
+    --muted:#64748b;
+}
+* {margin:0;padding:0;box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {font-family:Inter,sans-serif;color:var(--navy);background:#fff;overflow-x:hidden}
+a {text-decoration:none}
+
+/* NAVIGATION */
+.navbar {
+    min-height:78px;padding:14px 7%;
+    display:flex;align-items:center;justify-content:space-between;
+    gap:20px;background:rgba(255,255,255,.96);
+    position:sticky;top:0;z-index:20;
+    box-shadow:0 5px 25px rgba(20,33,61,.07);
+}
+.logo {font-size:27px;font-weight:900;color:var(--navy);letter-spacing:-1px}
+.logo span {color:var(--blue)}
+.nav-links {display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.nav-links a {font-size:12px;font-weight:700;color:#52617b;transition:.2s}
+.nav-links a:hover,.nav-links .active {color:var(--blue)}
+.nav-cta {
+    background:linear-gradient(110deg,var(--blue),var(--purple));
+    color:white!important;padding:12px 18px;border-radius:10px;
+}
+
+/* HERO */
+.hero {
+    min-height:640px;padding:85px 8%;
+    display:grid;grid-template-columns:1.05fr .95fr;
+    align-items:center;gap:45px;position:relative;overflow:hidden;
+    background:
+      linear-gradient(90deg,rgba(242,247,255,.98) 0%,rgba(242,247,255,.93) 46%,rgba(242,247,255,.2) 100%),
+      url("https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=2000&q=85") center/cover;
+}
+.hero:before {
+    content:"";position:absolute;width:400px;height:400px;
+    border-radius:50%;background:#a8c7ff;filter:blur(100px);
+    right:-100px;top:-130px;opacity:.6;
+}
+.hero-content {position:relative;z-index:2;max-width:650px}
+.hero-tag {
+    display:inline-block;padding:10px 16px;border-radius:30px;
+    background:#e1eaff;color:#3154c9;
+    font-size:10px;font-weight:900;letter-spacing:1.5px;margin-bottom:24px;
+}
+.hero h1 {font-size:clamp(39px,5vw,65px);line-height:1.1;letter-spacing:-2.7px;font-weight:900}
+.hero h1 span {
+    display:block;background:linear-gradient(100deg,#315efb,#8351e9,#12aeca);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-description {margin-top:22px;color:#52617b;font-size:14px;line-height:1.95;max-width:550px}
+.hero-buttons {display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.btn {
+    display:inline-flex;align-items:center;justify-content:center;
+    padding:15px 23px;border-radius:11px;font-size:12px;font-weight:800;transition:.25s;
+}
+.btn-primary {background:linear-gradient(110deg,#315efb,#7955e9);color:white;box-shadow:0 10px 25px #315efb40}
+.btn-secondary {background:white;color:var(--navy);border:1px solid #dbe4f4}
+.btn:hover {transform:translateY(-4px)}
+.hero-points {display:flex;flex-wrap:wrap;gap:17px;margin-top:30px;color:#475569;font-size:10px;font-weight:700}
+
+/* HERO VISUAL */
+.hero-visual {height:390px;position:relative;display:flex;align-items:center;justify-content:center}
+.hero-photo {
+    width:90%;height:300px;border-radius:26px;overflow:hidden;
+    background:
+      linear-gradient(0deg,rgba(12,28,62,.55),transparent 60%),
+      url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85") center/cover;
+    box-shadow:0 30px 65px #172c6040;
+    display:flex;align-items:flex-end;padding:25px;color:white;
+}
+.hero-photo h3 {font-size:20px}
+.hero-photo p {font-size:11px;margin-top:7px;color:#e5edff}
+.floating {
+    position:absolute;padding:14px 17px;border-radius:14px;
+    background:rgba(255,255,255,.95);box-shadow:0 15px 35px #172c6025;
+    display:flex;gap:10px;align-items:center;
+    animation:float 4s ease-in-out infinite;
+}
+.floating span {font-size:25px}
+.floating strong,.floating small {display:block}
+.floating strong {font-size:11px}
+.floating small {font-size:9px;color:var(--muted);margin-top:4px}
+.float-one {top:10px;right:0}
+.float-two {bottom:20px;left:-5px;animation-delay:1s}
+@keyframes float {50%{transform:translateY(-10px)}}
+
+/* INTRO STRIP */
+.intro-strip {
+    display:grid;grid-template-columns:repeat(3,1fr);
+    background:#14213d;color:white;padding:25px 8%;gap:20px;
+}
+.intro-item {display:flex;align-items:center;justify-content:center;gap:13px}
+.intro-item span {font-size:27px}
+.intro-item strong {display:block;font-size:12px}
+.intro-item small {display:block;color:#c4d2ee;font-size:10px;margin-top:4px}
+
+/* COMMON SECTIONS */
+.section {padding:90px 8%}
+.section-heading {text-align:center;margin-bottom:43px}
+.eyebrow {font-size:10px;font-weight:900;letter-spacing:2px;color:var(--blue)}
+.section-heading h2 {font-size:clamp(27px,3vw,39px);letter-spacing:-1px;margin-top:12px}
+.section-heading p {color:var(--muted);font-size:13px;line-height:1.8;margin-top:12px}
+
+/* PORTAL BOXES */
+.portal-grid {display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.portal-card {
+    position:relative;overflow:hidden;padding:27px 23px 25px;
+    border:1px solid #e8edf7;border-radius:20px;background:white;
+    box-shadow:0 12px 32px #172c600a;transition:.3s;
+}
+.portal-card:hover {transform:translateY(-9px);box-shadow:0 20px 40px #172c601a}
+.portal-card:before {content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--accent)}
+.portal-icon {
+    width:58px;height:58px;border-radius:17px;
+    display:grid;place-items:center;font-size:29px;background:var(--tint);
+    margin-bottom:20px;
+}
+.portal-card .label {font-size:9px;letter-spacing:1.3px;font-weight:900;color:var(--accent)}
+.portal-card h3 {font-size:18px;margin:10px 0}
+.portal-card p {font-size:11px;line-height:1.8;color:var(--muted);min-height:62px}
+.portal-link {
+    display:inline-block;margin-top:20px;color:var(--accent);
+    font-size:11px;font-weight:900;
+}
+.portal-link:hover {text-decoration:underline}
+.student {--accent:#2586df;--tint:#e2f3ff}
+.tracking {--accent:#7955e9;--tint:#eee8ff}
+.admin {--accent:#119b76;--tint:#ddf8ee}
+.analytics {--accent:#e18a25;--tint:#fff1d9}
+
+/* WORKFLOW */
+.workflow-section {padding:85px 8%;background:linear-gradient(120deg,#eef4ff,#f5f0ff,#edfbff)}
+.workflow-grid {display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.workflow-card {
+    background:#fff;border:1px solid #fff;border-radius:18px;
+    padding:26px 20px;text-align:center;box-shadow:0 10px 30px #243a700d;
+}
+.workflow-number {font-size:30px;font-weight:900;color:#9bb4ff}
+.workflow-card h3 {font-size:14px;margin:12px 0 8px}
+.workflow-card p {font-size:11px;line-height:1.8;color:var(--muted)}
+
+/* WHY SECTION */
+.why-grid {display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.why-image {
+    min-height:340px;border-radius:24px;
+    background:
+      linear-gradient(0deg,rgba(16,33,65,.25),transparent),
+      url("https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=85") center/cover;
+    box-shadow:0 20px 50px #172c6020;
+}
+.why-content h2 {font-size:33px;line-height:1.2;letter-spacing:-1px}
+.why-content>p {font-size:13px;line-height:1.9;color:var(--muted);margin:16px 0 24px}
+.why-point {display:flex;gap:13px;margin:17px 0;align-items:flex-start}
+.why-point span {font-size:21px}
+.why-point strong {font-size:12px}
+.why-point small {display:block;color:var(--muted);font-size:10px;line-height:1.7;margin-top:4px}
+
+/* CTA */
+.cta {
+    margin:0 8% 80px;padding:58px 25px;border-radius:25px;
+    text-align:center;color:white;
+    background:
+      radial-gradient(circle at 10% 20%,#32bfe45c,transparent 30%),
+      radial-gradient(circle at 90% 90%,#a18aff66,transparent 35%),
+      linear-gradient(115deg,#142c68,#5540b2);
+    box-shadow:0 25px 55px #263b8529;
+}
+.cta h2 {font-size:clamp(25px,3vw,37px)}
+.cta p {font-size:12px;color:#dce6ff;margin:13px 0 25px}
+.cta .btn {background:white;color:#315efb}
+
+/* FOOTER */
+footer {background:#101b35;color:white;padding:55px 8% 22px}
+.footer-grid {display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:35px}
+.footer-brand {font-size:25px;font-weight:900}
+.footer-brand span {color:#64b7ff}
+.footer-about {font-size:11px;line-height:1.9;color:#bac8e1;margin-top:13px;max-width:330px}
+.footer-col h3 {font-size:12px;margin-bottom:16px}
+.footer-col a {display:block;color:#bac8e1;font-size:11px;margin:12px 0}
+.footer-col a:hover {color:#72bfff}
+.footer-bottom {border-top:1px solid #ffffff20;margin-top:35px;padding-top:20px;text-align:center;color:#9eacc8;font-size:10px}
+
+/* MOBILE */
+@media(max-width:1050px) {
+    .portal-grid {grid-template-columns:repeat(2,1fr)}
+    .hero {grid-template-columns:1fr}
+    .hero-visual {max-width:550px;width:100%;margin:auto}
+}
+@media(max-width:650px) {
+    .navbar {flex-direction:column;padding:17px 12px}
+    .nav-links {justify-content:center;gap:14px}
+    .nav-links a {font-size:10px}
+    .hero {padding:60px 22px}
+    .hero h1 {letter-spacing:-1.5px}
+    .hero-visual {height:300px}
+    .hero-photo {height:235px}
+    .intro-strip {grid-template-columns:1fr;padding:25px}
+    .intro-item {justify-content:flex-start}
+    .section,.workflow-section {padding:65px 20px}
+    .portal-grid,.workflow-grid {grid-template-columns:1fr}
+    .why-grid {grid-template-columns:1fr;gap:28px}
+    .why-image {min-height:240px}
+    .why-content h2 {font-size:27px}
+    .cta {margin:0 18px 55px;padding:42px 18px}
+    .footer-grid {grid-template-columns:1fr;gap:25px}
+}
+</style>
+
+<script src="/static/js/script.js" defer></script>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="/" class="logo">Campus<span>Pulse</span></a>
+    <div class="nav-links">
+        <a href="/" class="active">Home</a>
+        <a href="/student">Student Portal</a>
+        <a href="/admin">Admin Portal</a>
+        <a href="/analytics">Analytics</a>
+        <a href="/student" class="nav-cta">Report an Issue →</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-tag">✦ SMART CAMPUS MANAGEMENT PLATFORM</div>
+        <h1>A Better Campus Starts With <span>Your Voice.</span></h1>
+        <p class="hero-description">
+            Welcome to CampusPulse — a digital platform that connects students
+            and campus administration. Report problems, follow complaint progress
+            and contribute to a smarter, better campus.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="/student" class="btn btn-primary">Report an Issue →</a>
+            <a href="/admin" class="btn btn-secondary">Explore Admin Portal</a>
+        </div>
+
+        <div class="hero-points">
+            <span>✓ Easy Issue Reporting</span>
+            <span>✓ Complaint Tracking</span>
+            <span>✓ Smart Analytics</span>
+        </div>
+    </div>
+
+    <div class="hero-visual">
+        <div class="hero-photo">
+            <div>
+                <h3>Technology Meets Campus Life</h3>
+                <p>One platform. Better campus experiences.</p>
+            </div>
+        </div>
+        <div class="floating float-one">
+            <span>💻</span><div><strong>Digital Campus</strong><small>Connected through technology</small></div>
+        </div>
+        <div class="floating float-two">
+            <span>📋</span><div><strong>Report & Track</strong><small>Your voice matters</small></div>
+        </div>
+    </div>
+</section>
+
+<!-- INTRO STRIP -->
+<section class="intro-strip">
+    <div class="intro-item"><span>🎓</span><div><strong>Student Focused</strong><small>Easy complaint submission</small></div></div>
+    <div class="intro-item"><span>🛡️</span><div><strong>Admin Management</strong><small>Organized complaint handling</small></div></div>
+    <div class="intro-item"><span>📊</span><div><strong>Data Insights</strong><small>Understand campus issues</small></div></div>
+</section>
+
+<!-- PORTALS -->
+<section class="section">
+    <div class="section-heading">
+        <span class="eyebrow">EXPLORE THE PLATFORM</span>
+        <h2>Everything You Need, In One Place.</h2>
+        <p>Choose a portal and get started with the CampusPulse experience.</p>
+    </div>
+
+    <div class="portal-grid">
+
+        <article class="portal-card student">
+            <div class="portal-icon">🎓</div>
+            <span class="label">FOR STUDENTS</span>
+            <h3>Student Portal</h3>
+            <p>Report campus issues, share important details and submit complaints through a simple form.</p>
+            <a class="portal-link" href="/student">Click here to report an issue →</a>
+        </article>
+
+        <article class="portal-card tracking">
+            <div class="portal-icon">📋</div>
+            <span class="label">COMPLAINT WORKFLOW</span>
+            <h3>CampusPulse System</h3>
+            <p>A centralized platform to organize submitted complaints and follow their progress.</p>
+            <a class="portal-link" href="/student">Click here to get started →</a>
+        </article>
+
+        <article class="portal-card admin">
+            <div class="portal-icon">🛡️</div>
+            <span class="label">FOR ADMINISTRATION</span>
+            <h3>Admin Portal</h3>
+            <p>Review student complaints, manage submissions and update complaint statuses.</p>
+            <a class="portal-link" href="/admin">Click here to manage complaints →</a>
+        </article>
+
+        <article class="portal-card analytics">
+            <div class="portal-icon">📊</div>
+            <span class="label">CAMPUS INSIGHTS</span>
+            <h3>Analytics Dashboard</h3>
+            <p>View complaint statistics, category analysis and recent complaint information.</p>
+            <a class="portal-link" href="/analytics">Click here to view analytics →</a>
+        </article>
+
+    </div>
+</section>
+
+<!-- WORKFLOW -->
+<section class="workflow-section">
+    <div class="section-heading">
+        <span class="eyebrow">SIMPLE AND ORGANIZED</span>
+        <h2>How CampusPulse Works</h2>
+        <p>From reporting a problem to monitoring its resolution.</p>
+    </div>
+
+    <div class="workflow-grid">
+        <div class="workflow-card">
+            <div class="workflow-number">01</div>
+            <h3>Submit a Complaint</h3>
+            <p>Students report an issue through the Student Portal.</p>
+        </div>
+        <div class="workflow-card">
+            <div class="workflow-number">02</div>
+            <h3>Admin Reviews</h3>
+            <p>Administrators review the complaint details.</p>
+        </div>
+        <div class="workflow-card">
+            <div class="workflow-number">03</div>
+            <h3>Update Status</h3>
+            <p>Complaint progress is managed through the Admin Portal.</p>
+        </div>
+        <div class="workflow-card">
+            <div class="workflow-number">04</div>
+            <h3>Analyze Results</h3>
+            <p>Dashboard insights help monitor campus complaints.</p>
+        </div>
+    </div>
+</section>
+
+<!-- WHY CAMPUSPULSE -->
+<section class="section">
+    <div class="why-grid">
+        <div class="why-image"></div>
+        <div class="why-content">
+            <span class="eyebrow">WHY CAMPUSPULSE?</span>
+            <h2>Making Campus Problem Reporting Smarter.</h2>
+            <p>
+                CampusPulse brings complaint reporting and administration
+                together in one digital experience. It helps make campus
+                issues easier to communicate, organize and monitor.
+            </p>
+
+            <div class="why-point">
+                <span>⚡</span>
+                <div><strong>Simple Reporting</strong><small>A dedicated portal for submitting campus problems.</small></div>
+            </div>
+            <div class="why-point">
+                <span>🔎</span>
+                <div><strong>Clear Complaint Management</strong><small>Administrators can review complaints and update their status.</small></div>
+            </div>
+            <div class="why-point">
+                <span>📈</span>
+                <div><strong>Useful Insights</strong><small>Analytics help understand complaint trends and categories.</small></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CALL TO ACTION -->
+<section class="cta">
+    <h2>Have a Campus Issue? Make Your Voice Count.</h2>
+    <p>Start by reporting a problem through the CampusPulse Student Portal.</p>
+    <a href="/student" class="btn">Report a Problem →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-grid">
+        <div>
+            <div class="footer-brand">Campus<span>Pulse</span></div>
+            <p class="footer-about">
+                A Smart Campus Problem Reporting System designed to connect
+                students and administration through a centralized digital platform.
+            </p>
+        </div>
+
+        <div class="footer-col">
+            <h3>QUICK LINKS</h3>
+            <a href="/">Home</a>
+            <a href="/student">Student Portal</a>
+            <a href="/admin">Admin Portal</a>
+            <a href="/analytics">Analytics Dashboard</a>
+        </div>
+
+        <div class="footer-col">
+            <h3>PLATFORM</h3>
+            <a href="/student">Report a Problem</a>
+            <a href="/admin">Manage Complaints</a>
+            <a href="/analytics">View Insights</a>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 CampusPulse | Smart Campus. Better Solutions. Stronger Community.
+    </div>
+</footer>
+
+</body>
+</html>

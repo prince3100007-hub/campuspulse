@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusPulse | Student Portal</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f4f6ff;
+    color: #17213b;
+}
+
+nav {
+    height: 76px;
+    padding: 0 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    border-bottom: 1px solid #e8ebf5;
+}
+
+.logo {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+    color: #293fbd;
+}
+
+.logo span {
+    color: #8b5cf6;
+}
+
+nav a {
+    text-decoration: none;
+    color: #536078;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #4f46e5;
+}
+
+.hero {
+    padding: 65px 8%;
+    background: linear-gradient(115deg, #172554, #3730a3 60%, #7c3aed);
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 330px;
+    height: 330px;
+    right: 7%;
+    top: -140px;
+    border: 55px solid rgba(255,255,255,.08);
+    border-radius: 50%;
+}
+
+.hero-content {
+    max-width: 750px;
+    position: relative;
+    z-index: 1;
+}
+
+.tag {
+    display: inline-block;
+    background: rgba(255,255,255,.15);
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(32px, 5vw, 49px);
+    line-height: 1.2;
+    margin-bottom: 16px;
+}
+
+.hero p {
+    color: #dbe4ff;
+    line-height: 1.8;
+    max-width: 620px;
+    font-size: 15px;
+}
+
+.page {
+    max-width: 1100px;
+    margin: 45px auto 75px;
+    padding: 0 22px;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 1fr 310px;
+    gap: 25px;
+    align-items: start;
+}
+
+.form-card {
+    background: white;
+    border-radius: 20px;
+    padding: 35px;
+    box-shadow: 0 12px 40px rgba(36,48,100,.07);
+    border: 1px solid #eaedfa;
+}
+
+.form-heading {
+    margin-bottom: 28px;
+}
+
+.form-heading h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.form-heading p {
+    color: #77819a;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 28px 0 19px;
+    color: #293fbd;
+    font-weight: 800;
+    font-size: 14px;
+}
+
+.section-title:first-of-type {
+    margin-top: 0;
+}
+
+.section-title::after {
+    content: "";
+    height: 1px;
+    background: #e9ecf5;
+    flex: 1;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 19px;
+}
+
+.field {
+    margin-bottom: 19px;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    display: block;
+    margin-bottom: 9px;
+    color: #303b56;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid #dfe4f0;
+    border-radius: 10px;
+    background: #fbfcff;
+    font-family: inherit;
+    font-size: 14px;
+    color: #25304a;
+    outline: none;
+    transition: .2s;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #6366f1;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(99,102,241,.10);
+}
+
+textarea {
+    min-height: 115px;
+    resize: vertical;
+}
+
+textarea[name="feedback"] {
+    min-height: 85px;
+}
+
+.hint {
+    color: #8992a8;
+    font-size: 11px;
+    margin-top: 7px;
+}
+
+.submit-btn {
+    width: 100%;
+    border: none;
+    border-radius: 11px;
+    padding: 16px;
+    margin-top: 12px;
+    color: white;
+    background: linear-gradient(100deg, #4338ca, #7c3aed);
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(79,70,229,.22);
+    transition: .2s;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(79,70,229,.3);
+}
+
+.side-card {
+    background: white;
+    border: 1px solid #eaedfa;
+    border-radius: 18px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 30px rgba(36,48,100,.05);
+}
+
+.side-icon {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: #eeedff;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.side-card h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.side-card p {
+    color: #78829a;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.step {
+    display: flex;
+    gap: 12px;
+    margin-top: 19px;
+    align-items: flex-start;
+}
+
+.step-number {
+    min-width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    background: #eeedff;
+    color: #4f46e5;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.step strong {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.step small {
+    color: #8790a4;
+    line-height: 1.5;
+    font-size: 11px;
+}
+
+.notice {
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    padding: 16px;
+    border-radius: 13px;
+    color: #315b9a;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #172554;
+    color: #cbd5e1;
+    font-size: 12px;
+}
+
+footer a {
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+@media(max-width: 850px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+    .side-column {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+}
+
+@media(max-width: 600px) {
+    nav {
+        padding: 0 5%;
+    }
+    .hero {
+        padding: 48px 6%;
+    }
+    .page {
+        margin-top: 25px;
+        padding: 0 13px;
+    }
+    .form-card {
+        padding: 23px 18px;
+    }
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+    .field.full {
+        grid-column: auto;
+    }
+    .side-column {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">Campus<span>Pulse.</span></div>
+    <a href="/">← Back to Home</a>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="tag">STUDENT PORTAL</div>
+        <h1>Your Campus. Your Voice.<br>Your Impact.</h1>
+        <p>Notice a problem around your campus? Report it here. Your feedback helps us create a safer, cleaner and better learning environment for everyone.</p>
+    </div>
+</section>
+
+<main class="page">
+    <div class="layout">
+
+        <section class="form-card">
+
+            <div class="form-heading">
+                <h2>Register a Complaint</h2>
+                <p>Fill in the details below so the campus administration can understand and address the issue.</p>
+            </div>
+
+            <form action="/submit" method="POST">
+
+                <div class="section-title">01 &nbsp; Student Information</div>
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label>Student Name *</label>
+                        <input type="text" name="student_name"
+                               placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Email Address</label>
+                        <input type="email" name="email"
+                               placeholder="you@example.com">
+                    </div>
+
+                </div>
+
+                <div class="section-title">02 &nbsp; Location Details</div>
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label>Building *</label>
+                        <select name="building" required>
+                            <option value="">Select Building</option>
+                            <option>FET Block</option>
+                            <option>Core Block</option>
+                            <option>Aeronautical Block</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Exact Location *</label>
+                        <input type="text" name="location"
+                               placeholder="e.g. Room 204, First Floor" required>
+                    </div>
+
+                </div>
+
+                <div class="section-title">03 &nbsp; Complaint Details</div>
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label>Complaint Category *</label>
+                        <select name="category" required>
+                            <option value="">Select Category</option>
+                            <option>Wi-Fi</option>
+                            <option>Electrical</option>
+                            <option>Plumbing</option>
+                            <option>Classroom</option>
+                            <option>Laboratory</option>
+                            <option>Cleanliness</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Severity Level (1–5) *</label>
+                        <input type="number" name="severity"
+                               min="1" max="5" value="1" required>
+                        <div class="hint">1 = Low severity · 5 = Critical</div>
+                    </div>
+
+                    <div class="field full">
+                        <label>Number of Affected People *</label>
+                        <input type="number" name="affected_people"
+                               min="1" value="1" required>
+                    </div>
+
+                    <div class="field full">
+                        <label>Describe the Problem *</label>
+                        <textarea name="description" minlength="5"
+                                  placeholder="Explain what happened, where it happened and how it affects students..."
+                                  required></textarea>
+                        <div class="hint">Please provide at least 5 characters.</div>
+                    </div>
+
+                    <div class="field full">
+                        <label>Additional Feedback (Optional)</label>
+                        <textarea name="feedback"
+                                  placeholder="Any suggestions or additional information?"></textarea>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Submit Complaint &nbsp; →
+                </button>
+
+            </form>
+
+        </section>
+
+        <aside class="side-column">
+
+            <div class="side-card">
+                <div class="side-icon">📋</div>
+                <h3>How It Works</h3>
+                <p>Your complaint goes through a simple reporting process.</p>
+
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div>
+                        <strong>Submit Report</strong>
+                        <small>Share the issue and its location.</small>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div>
+                        <strong>Admin Review</strong>
+                        <small>Campus administration reviews the complaint.</small>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div>
+                        <strong>Issue Resolution</strong>
+                        <small>The issue can be tracked through its status.</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="side-card">
+                <div class="side-icon">💡</div>
+                <h3>Reporting Tips</h3>
+                <p>Help the administration understand the issue clearly.</p>
+
+                <div class="step">
+                    <div class="step-number">✓</div>
+                    <div>
+                        <strong>Be Specific</strong>
+                        <small>Mention the exact building and location.</small>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">✓</div>
+                    <div>
+                        <strong>Give Details</strong>
+                        <small>Explain the problem in clear language.</small>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">✓</div>
+                    <div>
+                        <strong>Choose Severity</strong>
+                        <small>Select a level that reflects the issue.</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="notice">
+                🔒 <strong>Important:</strong> Please submit genuine campus-related complaints. Accurate details help the administration respond effectively.
+            </div>
+
+        </aside>
+
+    </div>
+</main>
+
+<footer>
+    © 2026 CampusPulse — Smart Campus Problem Reporting System
+    <br><br>
+    <a href="/">Back to Home</a>
+</footer>
+
+</body>
+</html>
