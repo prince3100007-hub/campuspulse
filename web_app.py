@@ -858,6 +858,8 @@ footer {{
 
         except Exception as error:
 
+            traceback.print_exc()
+
             self.message_page(
                 "Submission Error",
                 str(error),
