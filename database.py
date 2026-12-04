@@ -66,3 +66,49 @@ def initialize_database():
 
 if __name__ == "__main__":
     initialize_database()
+
+def get_analytics_data():
+    """Fetch analytics data from the database."""
+
+    connection = get_connection()
+
+    try:
+        cursor = connection.cursor()
+
+        # Total complaints
+        cursor.execute("SELECT COUNT(*) FROM complaints")
+        total = cursor.fetchone()[0]
+
+        # Complaints by status
+        cursor.execute("""
+            SELECT status, COUNT(*)
+            FROM complaints
+            GROUP BY status
+        """)
+        status_data = dict(cursor.fetchall())
+
+        # Complaints by category
+        cursor.execute("""
+            SELECT category, COUNT(*)
+            FROM complaints
+            GROUP BY category
+        """)
+        category_data = dict(cursor.fetchall())
+
+        # Complaints by building
+        cursor.execute("""
+            SELECT building, COUNT(*)
+            FROM complaints
+            GROUP BY building
+        """)
+        building_data = dict(cursor.fetchall())
+
+        return {
+            "total": total,
+            "status": status_data,
+            "category": category_data,
+            "building": building_data
+        }
+
+    finally:
+        connection.close()
