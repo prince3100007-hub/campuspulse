@@ -803,9 +803,8 @@ footer {{
 
             elif path == "/update":
 
-                complaint_id = int(
-                    get_value("complaint_id")
-                )
+                Complaint_id = get_value("complaint_id")
+                
 
                 status = get_value("status")
 
