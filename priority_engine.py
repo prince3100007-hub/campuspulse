@@ -1,45 +1,54 @@
-# CampusPulse - Priority Engine
 
-# Department mapping
+# CampusPulse - Updated Priority Engine
+
+# Approved complaint categories and department mapping
 DEPARTMENTS = {
     "Wi-Fi": "IT Department",
     "Electrical": "Electrical Maintenance",
-    "Plumbing": "Plumbing Department",
     "Classroom": "Facility Management",
-    "Laboratory": "Lab Maintenance",
-    "Cleanliness": "Housekeeping",
-    "Other": "General Administration"
+    "Ragging": "Student Welfare / Anti-Ragging Committee",
+    "Cleanliness": "Housekeeping Department",
+    "Water": "Water and Sanitation Department",
+    "Safety": "Campus Security Department"
 }
 
-# Safety-related categories
+# Categories requiring special priority attention
 SAFETY_CATEGORIES = {
     "Electrical",
-    "Fire",
-    "Structural Hazard"
+    "Ragging",
+    "Safety"
 }
 
+ALLOWED_CATEGORIES = set(DEPARTMENTS.keys())
 
-def validate_inputs(severity, affected_people):
-    """Validate complaint inputs."""
+
+def validate_inputs(category, severity, affected_people):
+    """Validate complaint category and priority inputs."""
+
+    if category not in ALLOWED_CATEGORIES:
+        raise ValueError("Invalid complaint category.")
 
     if not isinstance(severity, int) or not 1 <= severity <= 5:
         raise ValueError("Severity must be between 1 and 5.")
 
-    if not isinstance(affected_people, int) or not 1 <= affected_people <= 5:
-        raise ValueError("Affected people score must be between 1 and 5.")
+    if not isinstance(affected_people, int) or affected_people < 1:
+        raise ValueError("Affected people must be at least 1.")
 
 
 def calculate_priority(category, severity, affected_people):
     """Calculate complaint priority."""
 
-    validate_inputs(severity, affected_people)
+    validate_inputs(category, severity, affected_people)
 
-    # Additional impact score
-    impact_score = 5 if category in SAFETY_CATEGORIES else 3
+    # Cap impact contribution at 5
+    impact_score = min(affected_people, 5)
 
-    priority_score = severity + affected_people + impact_score
+    # Additional score for sensitive or safety-related issues
+    safety_score = 5 if category in SAFETY_CATEGORIES else 3
 
-    # Mandatory safety escalation
+    priority_score = severity + impact_score + safety_score
+
+    # Special priority escalation
     if category in SAFETY_CATEGORIES:
         priority = "Critical"
 
@@ -59,12 +68,12 @@ def calculate_priority(category, severity, affected_people):
 
 
 def assign_department(category):
-    """Assign complaint to the relevant department."""
+    """Assign complaint to the appropriate department."""
 
-    return DEPARTMENTS.get(
-        category,
-        "General Administration"
-    )
+    if category not in ALLOWED_CATEGORIES:
+        raise ValueError("Invalid complaint category.")
+
+    return DEPARTMENTS[category]
 
 
 if __name__ == "__main__":
